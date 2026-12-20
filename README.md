@@ -5,13 +5,15 @@
 Counting the terminal edges of chord paths proves Conjecture 17 of Dubinsky, Chao, Massri and Taubin (arXiv:2404.17428v1, §4, p. 9) that ν-regular graphs minimize fundamental cycle intersections at fixed order and size. This also proves Conjecture 22 of Dubinsky, Massri and Taubin (arXiv:2301.07643v2, §3.5, p. 10). We characterize equality by an exact excess formula. For a complete graph of even order n ≥ 4 minus a perfect matching, the old minimum minus the minimum after restoring one edge is n² − 10n + 23, positive exactly for n ≥ 8.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25432639](https://doi.org/10.5281/zenodo.25432639)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25432638](https://doi.org/10.5281/zenodo.25432638)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [dubinsky-chao-massri-taubin-spanning-cycle-intersection](https://mathesis-omega-research.apps.chrono-ai.fun/papers/dubinsky-chao-massri-taubin-spanning-cycle-intersection?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of the Dubinsky–Chao–Massri–Taubin conjecture on spanning tree cycle intersections. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/dubinsky-chao-massri-taubin-spanning-cycle-intersection?version=1
+Haobo Ma, Wenlin Zhang (2026). Proof of the Dubinsky–Chao–Massri–Taubin conjecture on spanning tree cycle intersections. Mathesis, version 1. https://doi.org/10.5281/zenodo.25432639
 
 ## Statement progress
 
