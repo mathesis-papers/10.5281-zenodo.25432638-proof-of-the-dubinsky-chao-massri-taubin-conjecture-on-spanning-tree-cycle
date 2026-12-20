@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of the Dubinsky--Chao--Massri--Taubin conjecture on spanning tree cycle intersections},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Extremal graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the Dubinsky--Chao--Massri--Taubin\\
+conjecture on spanning tree cycle intersections}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Counting the terminal edges of chord paths proves Conjecture~17 of
+Dubinsky, Chao, Massri and Taubin (arXiv:2404.17428v1, \S4, p.~9)
+that
+$\nu$-regular graphs minimize fundamental cycle intersections at fixed
+order and size. This also proves Conjecture~22 of Dubinsky, Massri
+and Taubin \cite[\S3.5, p.~10]{three}. We characterize equality by
+an exact excess formula. For a complete graph of even order $n\ge4$
+minus a perfect matching, the old minimum minus the minimum after
+restoring one edge is $n^2-10n+23$, positive exactly for $n\ge8$.
+\end{abstract}
+
+\section{The extremal problem}
+How sparse can the intersections in a fundamental cycle basis be if we
+know just the numbers of vertices and edges? The minimum is attained by
+a star with the extra edges distributed as evenly as possible among its
+leaves. The difficulty in proving this is that two cycles may share a
+long path and still contribute just one intersection.
+
+Let $H$ be a finite connected simple graph with $n\ge2$ vertices and
+$m$ edges. Fix a spanning tree $T$. Each chord $c=xy$ (an edge outside
+$T$) gives a fundamental cycle consisting of $c$ and the unique tree
+path $P_c$ from $x$ to $y$. Write $I_H(T)$ for the number of unordered
+pairs of distinct such cycles sharing an edge, and
+$I(H)=\min_T I_H(T)$ for the intersection number $\cap(H)$ of
+\cite[\S2.1]{four}. Put
+\[
+ N=n-1,\qquad \nu=m-N,\qquad 2\nu=qN+r,\qquad 0\le r<N.
+\]
+Thus $T$ has $N$ edges and there are $\nu$ chords. For $n=1$ there
+are no cycles and the comparison is immediate.
+
+A graph $G$ with the same $n,m$ is \emph{$\nu$-regular} if it has a
+universal vertex $u$ and every other vertex has degree $q+1$ or $q+2$
+\cite[Definition~14, p.~7]{four}. Equivalently, $G-u$ has $N-r$
+vertices of degree $q$ and $r$ of degree $q+1$, since its degree sum
+is $2\nu$. This is $\mu$-regularity in \cite[Definitions~19--20, p.~9]{three}.
+
+\begin{theorem}\label{comparison}
+For every such $G,H$ and every spanning tree $T$ of $H$,
+\[
+ I(G)=B:=N\binom q2+qr\ \le\ I(H)\ \le\ I_H(T).
+\]
+A $\nu$-regular graph exists for every $n\ge2$ and
+$n-1\le m\le\binom n2$.
+\end{theorem}
+
+Chen and Chao \cite{chen} proved that a star is optimal whenever one
+exists \cite[Theorem~7, p.~5]{four}. The comparison above allows $H$
+to have no universal vertex. Its proof uses the same lower bound for
+every tree, independently of the degrees of $H$.
+
+\newpage
+\section{Counting terminal edges}
+Deleting $e$ from $T$ separates the vertices into two sets. The bond of
+$e$ consists of the edges of $H$ between these sets, namely $e$ and
+all chords whose paths use $e$.
+Counting pairs in every bond can count a pair several times. The
+non-redundant bond sets of \cite[Definition~5 and Lemma~6, p.~4]{four}
+retain one incidence per chord. We can retain two by choosing them
+at opposite ends of the path.
+
+For a chord $c$, let $A_c$ be the unordered pair of first and last edges
+of $P_c$. They are distinct because the graph is simple and $c$ lies
+outside $T$. For $e\in E(T)$ let $d_e$ count the chords with $e\in A_c$.
+Let $X$ count unordered pairs of distinct chords whose paths share an
+edge but whose terminal pairs are disjoint.
+
+\begin{lemma}\label{excess}
+For every spanning tree,
+\begin{equation}\label{identity}
+ I_H(T)-B=X+\frac12\sum_{e\in E(T)}(d_e-q)(d_e-q-1).
+\end{equation}
+In particular $I_H(T)=B$ exactly when $X=0$ and every $d_e$ belongs
+to $\{q,q+1\}$.
+\end{lemma}
+\begin{proof}
+The pair $A_c=\{e,f\}$ determines $c$. Delete $e$ from $T$.
+Both ends of $f$ lie in the same component, so the endpoint of $e$
+in the other component must be the endpoint of $P_c$ at that end.
+Interchanging $e$ and $f$ recovers the other endpoint. Simplicity now
+determines the chord.
+
+Consequently distinct chords have at most one terminal edge in common.
+A shared terminal edge gives an intersection, so counting pairs there
+counts each such intersection exactly once. The remaining pairs
+contribute $X$. Hence
+\[
+ I_H(T)=X+\sum_{e\in E(T)}\binom{d_e}{2},\qquad
+ \sum_{e\in E(T)}d_e=2\nu.
+\]
+The pairs $A_c$ form a simple graph on the tree edges. Apply
+Gutman's identity \cite[Eq.~(3), p.~52]{gut} to its degrees with
+parameters $q,q+1$, or simply expand each binomial as
+$\binom q2+q(d_e-q)+(d_e-q)(d_e-q-1)/2$ and use
+$\sum_e(d_e-q)=r$. This gives \eqref{identity}. The product of
+consecutive integers is nonnegative and vanishes precisely when
+one factor is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Lemma~\ref{excess} applies to every tree of $H$ and of $G$. For the
+star at $u$ in $G$, each chord path consists of two spokes, so $X=0$.
+The spoke $ux$ is terminal for exactly the chords incident with $x$,
+giving $d_{ux}=\deg_{G-u}(x)\in\{q,q+1\}$. Thus the star attains $B$.
+
+For existence, use the degree transfer of Das \cite[Theorem~2.1, p.~33]{das}.
+Choose a simple graph
+$F$ on $N$ vertices with $\nu$ edges minimizing the sum of squared
+degrees. Such graphs exist since $0\le\nu\le\binom N2$.
+If vertices $x,y$ have degrees $a,b$ with $a\ge b+2$, some neighbor $z\ne y$
+of $x$ is not adjacent to $y$, since at least $a-1>b$ candidates
+remain after excluding $y$. Replacing $xz$ by $yz$ decreases the sum
+by $2(a-b-1)>0$. Thus the degrees differ by at most one and sum to
+$qN+r$, so they belong to $\{q,q+1\}$. Adjoining a universal vertex
+produces the required $G$.
+\end{proof}
+
+\newpage
+\section{When equality forces triangles}
+The bound in Theorem~\ref{comparison} gives Corollary~18 of
+\cite[p.~9]{four} and Corollary~23 of \cite[p.~10]{three}.
+The two terms in \eqref{identity} also restrict the shapes of the paths
+in any tree attaining this bound.
+
+\begin{corollary}
+If $q\ge3$, then $I_H(T)=B$ if and only if every fundamental cycle
+is a triangle and every tree edge lies in $q$ or $q+1$ fundamental cycles.
+\end{corollary}
+\begin{proof}
+Suppose equality holds and $e$ lies strictly between the terminal edges
+$a,b$ of a chord path $P_c$. Each chord with terminal edge $e$ has a
+path meeting $P_c$ at $e$. Since $X=0$, it must share a terminal edge
+with $c$, so its terminal pair is $\{e,a\}$ or $\{e,b\}$.
+Each pair determines at most one chord. This gives $d_e\le2$,
+contradicting $d_e\ge q$. Hence all paths have length two.
+For such paths $X=0$ and $d_e$ counts all fundamental cycles through
+$e$, so both implications follow from Lemma~\ref{excess}.
+\end{proof}
+
+The threshold is sharp. Dubinsky, Massri and Taubin observed the tie
+in $K_4$ \cite[proof of Corollary~8, p.~158]{orig}. In $K_4$ take the path tree with successive
+edges $a,b,c$. The three chord paths have edge sets
+$\{a,b\},\{b,c\},\{a,b,c\}$. All three pairs intersect, giving
+$I_H(T)=3=B$ with $q=2$ and $r=0$, yet the last cycle has length four.
+
+\begin{corollary}\label{ties}
+Graphs without a universal vertex can attain $B$ for every $n\ge6$.
+\end{corollary}
+\begin{proof}
+Join two disjoint triangles by a path of length $n-5$ with new internal
+vertices. Deleting one edge of each triangle gives a tree with two
+edge-disjoint fundamental cycles. Here $2\nu=4<N$, so $B=0$.
+\end{proof}
+This gives a family for the observation in \cite[p.~8]{four}.
+
+\paragraph{Corollary (minimum as a function of size).}
+At fixed $n$, the minimum over graphs is nondecreasing in $m$,
+as suggested in \cite[p.~8]{three}. Indeed, write $F(t)=N\binom q2+qr$
+for $t=qN+r$, $0\le r<N$. Then $F(t+1)-F(t)=q$ even at $r=N-1$,
+by $\binom{q+1}2-\binom q2=q$. Adding one edge raises the argument
+$t=2\nu$ by two, so the minimum increases by
+$\lfloor 2\nu/N\rfloor+\lfloor(2\nu+1)/N\rfloor$ whenever feasible.
+
+\section{Adding a missing edge}
+Dubinsky, Massri and Taubin \cite[Question~1, p.~12]{three} ask whether
+adding \emph{any} missing edge can lower the intersection number.
+Their Table~2 (p.~15) gives an eight-vertex example with score dropping
+from $82$ to $75$. They conjecture on p.~18 that the drop holds for
+every even order in the following family.
+
+For even $n\ge4$, let $D_n$ be $K_n$ with a perfect matching deleted.
+Write $D_n^+$ for the graph obtained by restoring one matching edge.
+All choices give isomorphic graphs. Write $B_n$ for $B$ at the size
+of $D_n$, so $q=n-4$ and $r=n-2$.
+
+\begin{theorem}\label{dense}
+For even $n\ge4$,
+\[
+ I(D_n)=B_n+(n-3)(n-5)+1,\qquad
+ I(D_n^+)=B_n+2n-7.
+\]
+Thus $I(D_n)-I(D_n^+)=n^2-10n+23=(n-5)^2-2$.
+The inequality reverses at $n=4,6$, and the proposed drop holds for
+every even $n\ge8$.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Fix a spanning tree of $D_n$. The terminal counts sum to
+$(n-1)(n-3)-1$, so some tree edge $e=uv$ has $d_e<n-3$.
+Write the components after deleting $e$ as $\{u\}\cup A$ and
+$\{v\}\cup C$, of sizes $1+a$ and $1+b$, with $a\le b$.
+The only possible chords terminal at $e$ are $xv$ for $x\in A$
+and $uy$ for $y\in C$. Of these $n-2$ candidates at most two
+are absent, one at each of $u,v$. Thus exactly two are absent,
+say $\alpha v$ and $u\beta$, and $d_e=n-4$. In particular $a,b\ge1$.
+
+Each present edge $xy$ with $x\in A,y\in C$ is a chord whose path
+uses $e$ internally. Let $L$ count these chords. Since $\alpha$ is
+already matched to $v$, at most $a-1$ edges are missing between $A$
+and $C$. Therefore
+\[
+ L\ge ab-(a-1)=n-3+(a-1)(b-2)\ge n-3,
+\]
+where $a=1$ if $b=1$.
+
+Pair each such $xy$ with all $n-4$ chords terminal at $e$. These
+pairs intersect at $e$. Root the two components at $u,v$ respectively.
+The terminal edges of $xy$ are the parent edges of $x,y$.
+Since different children have different parent edges, the only
+possible terminal matches are with $xv$ and $uy$. Thus $xy$
+contributes exactly
+\[
+ n-6+\mathbf{1}_{x=\alpha}+\mathbf{1}_{y=\beta}
+\]
+pairs to $X$ among these comparisons. The entire row at $\alpha$
+and column at $\beta$ are present, and the two chord classes are
+disjoint. For $n\ge6$ this gives
+\[
+ X\ge (n-6)L+b+a\ge (n-6)(n-3)+n-2=(n-3)(n-5)+1.
+\]
+For $n=4$ the same bound is zero. Equation~\eqref{identity} gives the
+required lower bound.
+
+For attainment, choose $u$, its missing neighbor $\beta$, and any
+other vertex $v$. Join $u$ to all its neighbors and attach $\beta$
+to $v$. Now one side of the cut at $uv$ has just one vertex besides
+its root, so $L=n-3$. Every other tree edge is a leaf edge with
+terminal count $n-3$. Every chord path using $uv$ internally has
+the leaf edge $v\beta$ as a terminal edge. Thus two such paths always
+share a terminal edge, and any intersection away from $uv$ is
+terminal for both paths. The count above exhausts $X$, with zero
+degree penalty in \eqref{identity}.
+
+Finally the restored edge gives two universal vertices. Deleting one
+leaves one vertex of degree $n-2$ and $n-2$ of degree $n-3$.
+Theorem~\ref{comparison} gives
+$I(D_n^+)=(n-1)\binom{n-3}{2}+n-3=B_n+2n-7$.
+\end{proof}
+
+\newpage
+\section{A maximum-degree obstruction}
+Question~2 of \cite[p.~16]{three} asks whether some optimal tree
+always preserves the maximum degree. The authors report a negative
+answer in Table~3. Here is a direct witness, writing $ij$ for the
+edge joining vertices $i,j$.
+
+\begin{proposition}
+On vertices $0,\ldots,5$, the graph with edges
+\[
+ 01,\ 02,\ 03,\ 04,\ 12,\ 13,\ 15,\ 24,\ 35
+\]
+has no optimal spanning tree of maximum degree four.
+\end{proposition}
+\begin{proof}
+The tree with edges $01,02,04,13,15$ scores three.
+In the order $24,12,03,35$ the chord paths have edge sets
+\[
+ \{02,04\},\quad\{01,02\},\quad\{01,13\},\quad\{13,15\},
+\]
+so just consecutive pairs meet. Only $0$ and $1$ have degree four,
+and the permutation $(0\,1)(2\,3)(4\,5)$ exchanges them.
+A tree retaining degree four at $0$ contains $01,02,03,04$ and
+attaches $5$ by $15$ or $35$. In either case the paths of
+$12,13,24$ have sets $\{01,02\},\{01,03\},\{02,04\}$, giving two
+intersections. The last path uses $01,03$ and the edge attaching $5$,
+adding two more. Thus every such tree scores four.
+\end{proof}
+
+\paragraph{Formal scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/50f58499ac084cd729aa784b0c4159145b2c1e8d/D5/S3/Combinatorics/Graph/SpanningCycleIntersection/DubinskyChaoMassriTaubin.lean}{Lean source},
+\texttt{DubinskyChaoMassriTaubin.result} proves $I(G)\le I(H)$
+under the stated regularity, connectivity and size hypotheses.
+Its lemmas \texttt{spanning\_tree\_bound} and \texttt{star\_score}
+give the bound for each tree and its attainment by the indicated star.
+The existence argument, excess identity, equality criterion and
+results of Sections~3--5 have written proofs here.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{four}
+M. Dubinsky, K.-M. Chao, C. Massri and G. Taubin,
+\emph{Lower Bounds for the Minimum Spanning Tree Cycle Intersection Problem},
+\href{https://arxiv.org/abs/2404.17428v1}{arXiv:2404.17428v1} (2024).
+\bibitem{three}
+M. Dubinsky, C. Massri and G. Taubin,
+\emph{Three aspects of the MSTCI problem},
+\href{https://arxiv.org/abs/2301.07643v2}{arXiv:2301.07643v2} (2024).
+\bibitem{chen}
+M.-J. Chen and K.-M. Chao,
+\emph{Proof of a Conjecture About Minimum Spanning Tree Cycle Intersection},
+Discrete Applied Mathematics \textbf{321} (2022), 19--23.
+\href{https://doi.org/10.1016/j.dam.2022.06.030}{doi:10.1016/j.dam.2022.06.030}.
+\bibitem{orig}
+M. Dubinsky, C. Massri and G. Taubin,
+\emph{Minimum Spanning Tree Cycle Intersection problem},
+Discrete Applied Mathematics \textbf{294} (2021), 152--166.
+\href{https://doi.org/10.1016/j.dam.2021.01.031}{doi:10.1016/j.dam.2021.01.031}.
+\bibitem{gut}
+I. Gutman, \href{https://imi.pmf.kg.ac.rs/kjm/pub/12617119933138_4.pdf}{\emph{Graphs with smallest sum of squares of vertex degrees}},
+Kragujevac J. Math. \textbf{25} (2003), 51--54.
+\bibitem{das}
+K. Ch. Das, \href{https://imi.pmf.kg.ac.rs/kjm/pub/12617119089178_3.pdf}{\emph{Sharp bounds for the sum of the squares of the degrees of a graph}},
+Kragujevac J. Math. \textbf{25} (2003), 31--49.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

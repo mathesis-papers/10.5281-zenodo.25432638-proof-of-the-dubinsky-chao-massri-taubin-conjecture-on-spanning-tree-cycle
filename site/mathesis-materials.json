@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25432638-proof-of-the-dubinsky-chao-massri-taubin-conjecture-on-spanning-tree-cycle/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25432638-proof-of-the-dubinsky-chao-massri-taubin-conjecture-on-spanning-tree-cycle/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25432638-proof-of-the-dubinsky-chao-massri-taubin-conjecture-on-spanning-tree-cycle",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25432638-proof-of-the-dubinsky-chao-massri-taubin-conjecture-on-spanning-tree-cycle/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "dubinsky-chao-massri-taubin-spanning-cycle-intersection"
+}
